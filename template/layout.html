@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SmartEdU IR</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="topbar">
+      <div class="logo-wrap">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" class="logo" onerror="this.style.display='none'">
+        <h1>SmartEdU IR</h1>
+      </div>
+      <form action="{{ url_for('search') }}" class="search-inline">
+        <input name="q" class="search-input" placeholder="Search student ID, name, course or document..." value="{{ query|default('') }}">
+        <select name="filter" class="filter-select">
+          <option value="all" {% if filter_type=='all' %}selected{% endif %}>All</option>
+          <option value="students" {% if filter_type=='students' %}selected{% endif %}>Students</option>
+          <option value="courses" {% if filter_type=='courses' %}selected{% endif %}>Courses</option>
+          <option value="docs" {% if filter_type=='docs' %}selected{% endif %}>Docs</option>
+        </select>
+        <button class="btn btn-primary">Search</button>
+      </form>
+    </nav>
+
+    <main class="container mt-4">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

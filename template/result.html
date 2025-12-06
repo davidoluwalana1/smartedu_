@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-12">
+    <div class="glass-card p-3">
+      <h4>Students ({{ results_students_count }})</h4>
+      <div class="row">
+        {% for s in students %}
+        <div class="col-md-6">
+          <div class="card mb-2">
+            <div class="card-body">
+              <h5 class="card-title"><a href="{{ url_for('student_detail', student_id=s['student_id']) }}">{{ s['name'] }}</a></h5>
+              <p class="mb-0">{{ s.get('programme','') }} — GPA: {{ s.get('gpa','') }}</p>
+              <p class="mb-0 small text-muted">Attendance: {{ s.get('Attendance_RATE', s.get('Attendance','')) }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 mt-3">
+    <div class="glass-card p-3">
+      <h4>Courses / Grades ({{ results_courses_count }})</h4>
+      {% for c in courses_list %}
+        <div class="card mb-2">
+          <div class="card-body">
+            <strong>{{ c.get('course_id','') }}</strong> — {{ c.get('title', c.get('course_name','')) }}<br>
+            <small>Student: {{ c.get('student_id','') }} | Score: {{ c.get('score','') }}</small>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-12 mt-3">
+    <div class="glass-card p-3">
+      <h4>Documents ({{ results_docs_count }})</h4>
+      <div class="row">
+        {% for d in docs %}
+        <div class="col-md-6">
+          <div class="card mb-2">
+            <div class="card-body">
+              <h6>{{ d.filename }}</h6>
+              <p class="small preview-text">{{ d.preview }}</p>
+              <a href="{{ url_for('serve_unstructured', student_id=d.student_id, filename=d.filename) }}" class="btn btn-sm btn-outline-primary">Open</a>
+              <span class="badge bg-secondary ms-2">{{ d.student_id }}</span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

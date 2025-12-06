@@ -1,0 +1,27 @@
+/* static/style.css - glassmorphism look */
+body {
+  background: linear-gradient(135deg, #e6f0ff 0%, #fffaf0 100%);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #222;
+}
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 12px 18px; gap:12px;
+  backdrop-filter: blur(6px);
+}
+.logo { height:48px; margin-right:12px; }
+.logo-wrap { display:flex; align-items:center; gap:12px; }
+.search-inline { display:flex; gap:8px; align-items:center; }
+.search-input { padding:10px; width:480px; border-radius:8px; border: none; box-shadow: 0 6px 18px rgba(30,30,40,0.06); }
+.filter-select { padding:8px; border-radius:8px; }
+.glass-card {
+  background: rgba(255,255,255,0.65);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(18, 25, 37, 0.08);
+  border: 1px solid rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+}
+.card { border-radius: 10px; }
+.preview-text { color:#333; white-space: pre-wrap; }
+.btn-primary { background: linear-gradient(90deg,#4b6ef6,#7b59f7); border: none; }
